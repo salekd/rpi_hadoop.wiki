@@ -1,3 +1,5 @@
+### Local network configuration
+
 I followed the instructions on how to inter-connect the Raspberry Pi's using an ethernet switch here:
 http://makezine.com/projects/build-a-compact-4-node-raspberry-pi-cluster/
 
@@ -88,4 +90,23 @@ ip -4 addr show dev eth0 | grep inet
 ip route
 
 ping 192.168.50.11
+```
+
+
+***
+### SSH configuration
+
+On the master node, generate SSH keys:
+
+```
+mkdir ~/.ssh
+ssh-keygen -t rsa -P ""
+cat ~/.ssh/id_rsa.pub > ~/.ssh/authorized_keys
+```
+
+Share the public key from the master node with all slave nodes:
+
+```
+ssh-copy-id -i ~/.ssh/id_rsa.pub hduser@192.168.50.11
+ssh-copy-id -i ~/.ssh/id_rsa.pub hduser@192.168.50.12
 ```
