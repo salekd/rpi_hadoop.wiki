@@ -235,6 +235,7 @@ Browse the name node web interface:
 ```
 sudo apt-get install lynx
 lynx http://192.168.50.1:8088/
+```
 
 
 
