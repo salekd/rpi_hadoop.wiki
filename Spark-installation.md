@@ -107,7 +107,7 @@ and type:
 sc.textFile("README.md").count()
 ```
 
-The next step is to try running on the whole cluster using Yarn:
+The next step is to try running on the whole cluster using YARN:
 
 ```
 ./bin/spark-submit --class org.apache.spark.examples.SparkPi \
