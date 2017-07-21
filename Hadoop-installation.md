@@ -254,13 +254,18 @@ The available space should correspond to both data nodes in total:
 hadoop fs -df -h
 ```
 
-Browse the name node web interface:
+Browse the resource manager (YARN) web interface:
 
 ```
 sudo apt-get install lynx
 lynx http://192.168.50.1:8088/
 ```
 
+Browse the HDFS name node web interface:
+
+```
+192.168.50.1:50070
+```
 
 
 ***
