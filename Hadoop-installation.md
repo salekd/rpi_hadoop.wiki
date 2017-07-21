@@ -124,7 +124,7 @@ Edit `/opt/hadoop-2.8.0/etc/hadoop/hdfs-site.xml`:
 </configuration>
 ```
 
-Edit `/opt/hadoop-2.8.0/etc/hadoop/yarn-site.xml`:
+Specify the following settings in `/opt/hadoop-2.8.0/etc/hadoop/yarn-site.xml`. The maximum memory is 1GB and we want to leave 1 (out of 4 cores) to the operation system.
 
 ````
 <configuration>
@@ -181,6 +181,20 @@ Edit `/opt/hadoop-2.8.0/etc/hadoop/yarn-site.xml`:
   </property>
 </configuration>
 ````
+
+Change the maximum AM resource percent settings in `/opt/hadoop-2.8.0/etc/hadoop/`. The default value of 0.1 is too small because 10% of 2GB (we have two workers with 1GB memory each) is less than 896MB memory required by the application master (896MB is the sum of 512MB we requested and the minimum overhead of 384MB).
+
+```
+  <property>
+    <name>yarn.scheduler.capacity.maximum-am-resource-percent</name>
+    <value>0.5</value>
+    <description>
+      Maximum percent of resources in the cluster which can be used to run
+      application masters i.e. controls number of concurrent running
+      applications.
+    </description>
+  </property>
+```
 
 Edit `/opt/hadoop-2.8.0/etc/hadoop/slaves`:
 
