@@ -134,7 +134,7 @@ Edit `/opt/hadoop-2.8.0/etc/hadoop/yarn-site.xml`:
   </property>
   <property>
     <name>yarn.nodemanager.resource.cpu-vcores</name>
-    <value>4</value>
+    <value>3</value>
   </property>
   <property>
     <name>yarn.nodemanager.resource.memory-mb</name>
@@ -154,7 +154,17 @@ Edit `/opt/hadoop-2.8.0/etc/hadoop/yarn-site.xml`:
   </property>
   <property>
     <name>yarn.scheduler.maximum-allocation-vcores</name>
-    <value>4</value>
+    <value>3</value>
+  </property>
+  <property>
+   <name>yarn.nodemanager.vmem-check-enabled</name>
+   <value>false</value>
+   <description>Whether virtual memory limits will be enforced for containers</description>
+  </property>
+  <property>
+   <name>yarn.nodemanager.vmem-pmem-ratio</name>
+   <value>4</value>
+   <description>Ratio between virtual memory to physical memory when setting memory limits for containers</description>
   </property>
   
   <property>
@@ -175,8 +185,8 @@ Edit `/opt/hadoop-2.8.0/etc/hadoop/yarn-site.xml`:
 Edit `/opt/hadoop-2.8.0/etc/hadoop/slaves`:
 
 ```
-hadoop-slave1
-hadoop-slave2
+hadoop-slave-1
+hadoop-slave-2
 ```
 
 Share the configuration with the other nodes. First install rsync on all nodes.
