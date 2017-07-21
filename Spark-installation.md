@@ -40,12 +40,6 @@ hadoop-slave-1
 hadoop-slave-2
 ```
 
-Create a configuration file `/opt/spark-2.2.0-bin-hadoop2.7/conf/metrics.properties` with the following settings:
-
-```
-spark.yarn.am.memory 256m
-```
-
 From the slaves, use scp to copy the Spark directory from the master node and change the ownership:
 
 ```
