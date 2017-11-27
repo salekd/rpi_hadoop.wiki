@@ -11,6 +11,9 @@ diskutil unmountDisk /dev/disk4
 sudo dd bs=1m if=2017-07-05-raspbian-jessie-lite.img of=/dev/disk4
 ```
 
+You can monitor the progress by pressing `ctrl+T`.
+
+
 
 ***
 ### Connect to internet using WiFi
